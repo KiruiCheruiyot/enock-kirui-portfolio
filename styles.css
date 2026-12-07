@@ -1447,3 +1447,37 @@ footer .brand {
     animation: none;
   }
 }
+/* FIX: MOVING FOOTER WORDS */
+.footer-marquee {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+}
+
+.footer-marquee-track {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    animation: footerMove 18s linear infinite !important;
+    will-change: transform;
+}
+
+.footer-marquee-track > span {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 35px;
+    padding-right: 35px;
+    white-space: nowrap;
+}
+
+@keyframes footerMove {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
